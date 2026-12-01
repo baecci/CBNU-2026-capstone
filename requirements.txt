@@ -1,0 +1,47 @@
+# 웹 서비스(웹 서버, Celery 워커, 모델 추론)를 실행하는 데 필요한 패키지입니다. Python 3.11 기준입니다.
+# torch와 torchvision은 PyTorch 전용 주소에서 받아야 해서 이 파일에 넣지 않고 먼저 따로 설치합니다.
+#   uv venv --python 3.11 venv311
+#   uv pip install --python venv311 --index-url https://download.pytorch.org/whl/cpu torch==2.12.0 torchvision==0.27.0
+#   uv pip install --python venv311 -r requirements.txt
+# NVIDIA GPU로 추론하려면 주소의 cpu를 cu126이나 cu130으로 바꿉니다. GPU가 없으면 자동으로 CPU를 씁니다.
+
+# 웹 서버
+fastapi==0.136.3
+uvicorn[standard]==0.49.0
+starlette==1.2.1
+pydantic==2.13.4
+pydantic-core==2.46.4
+python-multipart==0.0.32
+pyjwt==2.15.1  # 로그인 토큰
+
+# DB
+sqlalchemy==2.0.50
+pymysql==1.2.0
+cryptography==48.0.0
+
+# 분석 작업 대기열
+celery==5.6.3
+redis==8.0.0
+
+# 영상 처리
+# ultralytics가 opencv-python을 요구하므로 headless 판을 함께 설치하지 않습니다(둘이 같은 cv2를 덮어씁니다).
+# 화면 라이브러리가 없는 Linux 서버에서는 apt install -y libgl1 libglib2.0-0이 필요합니다.
+opencv-python==5.0.0.93
+imageio-ffmpeg==0.6.0  # 시스템 ffmpeg가 없을 때 사고 클립을 H.264로 바꾸는 데 씁니다
+numpy==2.4.6
+pillow==12.2.0
+tqdm==4.68.1
+
+# 차량 자동 탐지(YOLO11). 모델 파일은 처음 탐지할 때 자동으로 내려받습니다.
+ultralytics>=8.3.0
+
+# 사고 감지 모델(X3D-M) 정의
+pytorchvideo==0.1.5
+
+# CPU 추론 가속(선택). 없거나 실패하면 PyTorch로 대신합니다(model/infer_runtime.py).
+openvino==2026.4.1    # Intel CPU
+onnxruntime==1.31.0   # 그 밖의 CPU
+onnx==1.23.2          # 위 두 방식이 읽는 변환 파일을 만들 때 필요합니다
+
+# 스크립트용
+requests==2.34.2
